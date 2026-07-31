@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PHASE="${1:?Usage: ./scripts/finish-phase.sh PHASE_NAME \"Commit message\"}"
+PHASE="${1:?Usage: bash scripts/finish-phase.sh PHASE_NAME \"Commit message\"}"
 MESSAGE="${2:?Commit message is required}"
 BRANCH="codex/${PHASE}"
 
@@ -16,7 +16,7 @@ command -v gh >/dev/null 2>&1 || {
 }
 
 gh auth status >/dev/null
-./scripts/check.sh
+bash scripts/check.sh
 rm -f codex-last-message.txt
 git add -A
 
